@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Avengers: Secret Wars — Countdown</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="bg-overlay"></div>
+
+    <main class="container">
+      <p class="subtitle">THE MULTIVERSE CONVERGES</p>
+
+      <!-- Logo Resmi di Atas (Besar & Menyatu Tanpa Kotak) -->
+      <header class="logo-wrapper">
+        <img src="https://cdn.marvel.com/content/2x/avengerssecretwars_lob_mas_mob_02.webp" alt="Avengers: Secret Wars" class="logo-img" />
+        <p class="coming-tag">IS COMING</p>
+      </header>
+
+      <!-- Kotak Countdown di Bawah Logo -->
+      <section class="countdown" id="countdown" aria-label="Hitung mundur Secret Wars">
+        <div class="time-box months-box">
+          <span class="number" id="months">00</span>
+          <span class="label">Bulan</span>
+        </div>
+        <div class="separator">:</div>
+        <div class="time-box">
+          <span class="number" id="days">00</span>
+          <span class="label">Hari</span>
+        </div>
+        <div class="separator">:</div>
+        <div class="time-box">
+          <span class="number" id="hours">00</span>
+          <span class="label">Jam</span>
+        </div>
+        <div class="separator">:</div>
+        <div class="time-box">
+          <span class="number" id="minutes">00</span>
+          <span class="label">Menit</span>
+        </div>
+        <div class="separator">:</div>
+        <div class="time-box seconds-box" id="secondsBox">
+          <span class="number" id="seconds">00</span>
+          <span class="label">Detik</span>
+        </div>
+      </section>
+
+      <div class="finished-message" id="finishedMessage" hidden>
+        <h2>THE TIME HAS COME</h2>
+        <p>Avengers: Secret Wars telah dimulai.</p>
+      </div>
+    </main>
+
+    <!-- Audio Detak Jam (Tanpa loop agar hanya bunyi saat dipicu per jam) -->
+    <audio id="tickSound" src="dragon-studio-clock-ticking-sfx-467486.mp3" playsinline preload="auto"></audio>
+
+    <!-- Tombol Kontrol Suara -->
+    <button id="soundToggle" class="sound-btn" type="button" aria-label="Aktifkan atau matikan suara detak jam">
+      <span class="sound-icon" id="soundIcon">🔇</span>
+      <span class="sound-text" id="soundText">Suara Mati</span>
+    </button>
+
+    <script src="script.js"></script>
+  </body>
+</html>

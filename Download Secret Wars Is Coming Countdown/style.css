@@ -1,0 +1,246 @@
+:root {
+  --bg-dark: #050203;
+  --accent-red: #d92b2b;
+  --accent-ember: #ff6b4a;
+  --accent-gold: #f0be6f;
+  --accent-glow: rgba(217, 43, 43, 0.5);
+  --text-main: #f7f3ee;
+  --text-muted: #c9b5aa;
+  --card-bg: rgba(18, 7, 8, 0.82);
+  --card-border: rgba(217, 75, 58, 0.34);
+
+  /* Atur angka 1600px ini jika masih ingin lebih besar/kecil */
+  --logo-w: min(1600px, 145vw, 195vh);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background-color: var(--bg-dark);
+  overflow-x: hidden;
+}
+
+body {
+  min-height: 100vh;
+  background-image: radial-gradient(rgba(255, 210, 180, 0.06) 1px, transparent 1px), radial-gradient(circle at 50% 24%, rgba(120, 18, 18, 0.32) 0%, rgba(16, 4, 5, 0.85) 45%, var(--bg-dark) 80%);
+  background-size:
+    40px 40px,
+    100% 100%;
+  color: var(--text-main);
+  font-family: "Inter", sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 24px 72px;
+}
+
+.bg-overlay {
+  display: none;
+}
+
+/* Tanpa z-index agar mix-blend-mode pada logo menyatu langsung dengan background body */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 1120px;
+  width: 100%;
+}
+
+.subtitle {
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.45em;
+  color: var(--accent-gold);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  opacity: 0.92;
+}
+
+/* Area Logo Utama */
+.logo-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 30px;
+}
+
+.logo-img {
+  width: var(--logo-w);
+  max-width: none;
+  height: auto;
+  display: block;
+  border: none;
+  background: transparent;
+  mix-blend-mode: screen;
+  filter: contrast(1.3) brightness(1.15);
+  /* Memangkas ruang kosong hitam di atas & bawah gambar secara proporsional */
+  margin-top: calc(var(--logo-w) * -0.135);
+  margin-bottom: calc(var(--logo-w) * -0.115);
+  user-select: none;
+  pointer-events: none;
+}
+
+.coming-tag {
+  margin-top: 8px;
+  font-family: "Cinzel", serif;
+  font-size: clamp(1rem, 2.2vw, 1.45rem);
+  font-weight: 600;
+  letter-spacing: 0.48em;
+  color: var(--accent-ember);
+  text-shadow: 0 0 18px var(--accent-glow);
+}
+
+/* Countdown */
+.countdown {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 1.5vw, 18px);
+  flex-wrap: nowrap;
+  width: 100%;
+}
+
+.time-box {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  width: clamp(92px, 15vw, 148px);
+  padding: clamp(18px, 2.8vw, 26px) 12px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.65),
+    inset 0 0 22px rgba(217, 43, 43, 0.1);
+  transition:
+    transform 0.2s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.time-box.tick-pulse {
+  transform: scale(1.03);
+  border-color: rgba(240, 190, 111, 0.85);
+  box-shadow:
+    0 0 28px rgba(217, 43, 43, 0.55),
+    0 0 14px rgba(240, 190, 111, 0.35),
+    inset 0 0 22px rgba(240, 190, 111, 0.14);
+}
+
+.number {
+  display: block;
+  font-size: clamp(1.9rem, 4.6vw, 3.4rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: var(--text-main);
+  text-shadow: 0 0 16px rgba(240, 190, 111, 0.28);
+}
+
+.label {
+  display: block;
+  margin-top: 10px;
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+}
+
+.separator {
+  font-size: clamp(1.4rem, 3vw, 2.4rem);
+  font-weight: 300;
+  color: rgba(240, 190, 111, 0.55);
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.finished-message h2 {
+  font-family: "Cinzel", serif;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  letter-spacing: 0.2em;
+  color: var(--accent-gold);
+  text-shadow: 0 0 26px var(--accent-glow);
+}
+
+.finished-message p {
+  margin-top: 12px;
+  color: var(--text-muted);
+  letter-spacing: 0.12em;
+}
+
+/* Tombol Kontrol Suara */
+.sound-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  background: rgba(18, 7, 8, 0.88);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+  transition: all 0.2s ease;
+}
+
+.sound-btn:hover {
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 20px var(--accent-glow);
+  transform: translateY(-1px);
+}
+
+.sound-btn.active {
+  border-color: var(--accent-gold);
+  background: rgba(120, 22, 20, 0.85);
+}
+
+@media (max-width: 640px) {
+  :root {
+    --logo-w: min(760px, 185vw);
+  }
+
+  .logo-wrapper {
+    margin-bottom: 22px;
+  }
+
+  .separator {
+    display: none;
+  }
+
+  .countdown {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .time-box {
+    width: 100%;
+  }
+
+  .months-box {
+    grid-column: span 2;
+  }
+
+  .sound-btn {
+    bottom: 16px;
+    right: 16px;
+    padding: 9px 14px;
+  }
+}
